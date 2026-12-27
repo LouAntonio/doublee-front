@@ -96,8 +96,8 @@ const Contato = () => {
 		{
 			icon: <FaPhoneAlt />,
 			title: 'Telefone',
-			content: '+244 939 540 184',
-			action: { label: 'Ligar agora', href: 'tel:+244939540184' },
+			content: '+244 943 984 787',
+			action: { label: 'Ligar agora', href: 'tel:+244943984787' },
 		},
 		{
 			icon: <FaEnvelope />,
@@ -296,7 +296,7 @@ const Contato = () => {
 					<div className="lg:col-span-2 flex flex-col gap-6">
 
 						<a
-							href="https://wa.me/244939540184?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Kuvangana."
+							href="https://wa.me/244943984787?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Kuvangana."
 							target="_blank"
 							rel="noreferrer"
 							className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] p-6 text-white animate-fade-in-up"
