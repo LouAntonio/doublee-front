@@ -73,7 +73,8 @@ const ProductCard = ({ product, onClick }) => {
 			id: productId,
 			name: productTitle,
 			price: displayPrice,
-			image: productImage
+			image: productImage,
+			store: product.store ?? product.seller ?? null
 		});
 	};
 

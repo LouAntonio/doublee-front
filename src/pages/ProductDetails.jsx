@@ -49,6 +49,7 @@ const mapProduct = (p) => {
 		opinions: [],
 		groups: p.optionGroups || [],
 		variants: p.variants || [],
+		store: p.store || null,
 		seller: {
 			id: p.store?.id || null,
 			slug: p.store?.slug || null,

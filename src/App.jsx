@@ -87,7 +87,7 @@ function AppRoutes() {
 				<Route path="/como-funciona" element={<ComoFunciona />} />
 				<Route path="/cart" element={<Cart />} />
 				<Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
-				<Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+				<Route path="/checkout" element={<Checkout />} />
 				<Route path="/produto/:slug" element={<ProductDetails />} />
 				<Route path="/promocoes" element={<Promocoes />} />
 				<Route path="/lojas" element={<Lojas />} />

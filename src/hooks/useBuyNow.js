@@ -1,10 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import useAuthStore from '../stores/authStore';
 import { setBuyNowIntent } from '../utils/buyNow';
 
 const useBuyNow = () => {
 	const navigate = useNavigate();
-	const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 
 	return (product, quantity = 1, variant = null) => {
 		if (!product?.id) return;
@@ -21,11 +19,6 @@ const useBuyNow = () => {
 		};
 
 		setBuyNowIntent([checkoutItem]);
-
-		if (!isAuthenticated) {
-			navigate('/auth');
-			return;
-		}
 
 		navigate('/checkout');
 	};

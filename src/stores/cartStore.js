@@ -35,7 +35,7 @@ const normalizeCartItem = (item = {}) => {
 		image,
 		quantity: Number(item.quantity) || 1,
 		stock: v?.stock ?? item.stock ?? p.stock,
-		store: item.store ?? p.store,
+		store: item.store ?? item.seller ?? p.store ?? p.seller ?? null,
 		variantId,
 		variantKey,
 		variantOptions: vOptions && typeof vOptions === 'object' ? vOptions : null,

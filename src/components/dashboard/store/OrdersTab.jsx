@@ -76,6 +76,18 @@ const OrdersTab = ({ orders, pagination, onPageChange, onRefresh }) => {
 										</div>
 									</div>
 
+									{/* Customer (incl. guest checkout) */}
+									{(order.order?.guestName || order.order?.user) && (
+										<p className="text-xs text-[#78716C]">
+											<strong className="text-[#1C1917]">Cliente:</strong>{' '}
+											{order.order.guestName || `${order.order.user?.name || ''} ${order.order.user?.surname || ''}`.trim()}
+											{(order.order.guestPhone || order.order.user?.phone) && (
+												<> • {order.order.guestPhone || order.order.user.phone}</>
+											)}
+											{!order.order.user && ' (sem conta)'}
+										</p>
+									)}
+
 									{/* Order Items */}
 									{order.items && order.items.length > 0 && (
 										<div className="bg-sand rounded-xl p-3 space-y-2">

@@ -86,8 +86,8 @@ const ProofModal = ({ order, onClose }) => {
 					{/* Order Info */}
 					<div className="bg-sand rounded-xl p-4 space-y-1 text-sm text-[#1C1917]">
 						<p><strong>Pedido:</strong> #{order.id.slice(0, 8).toUpperCase()}</p>
-						<p><strong>Cliente:</strong> {order.user?.name} {order.user?.surname}</p>
-						<p className="text-[#78716C]">{order.user?.email}{order.user?.phone ? ` \u2022 ${order.user.phone}` : ''}</p>
+						<p><strong>Cliente:</strong> {order.user ? `${order.user.name || ''} ${order.user.surname || ''}`.trim() : order.guestName || 'Convidado'}{!order.user && ' (sem conta)'}</p>
+						<p className="text-[#78716C]">{order.user?.email || ''}{order.guestPhone || order.user?.phone ? ` \u2022 ${order.guestPhone || order.user.phone}` : ''}</p>
 						<p><strong>Data:</strong> {new Date(order.createdAt).toLocaleString('pt-AO')}</p>
 						<p>
 							<strong>Opção:</strong>{' '}
@@ -220,8 +220,8 @@ const ProofModal = ({ order, onClose }) => {
 						</div>
 					)}
 
-					{/* Payment Actions */}
-					{order.paymentStatus === 'awaiting_confirmation' && (
+					{/* Payment Actions: pending inclui guest pago via WhatsApp */}
+					{['awaiting_confirmation', 'pending'].includes(order.paymentStatus) && (
 						<div className="space-y-3 pt-2">
 							<div className="flex gap-3">
 								<button onClick={handleConfirm} disabled={confirming}
@@ -315,7 +315,7 @@ const AdminOrders = () => {
 									<div className="flex items-center gap-3 min-w-0">
 										<div>
 											<p className="font-semibold text-[#1C1917] text-sm">#{order.id.slice(0, 8).toUpperCase()}</p>
-											<p className="text-xs text-[#78716C]">{order.user?.name} {order.user?.surname}</p>
+											<p className="text-xs text-[#78716C]">{order.user ? `${order.user.name || ''} ${order.user.surname || ''}`.trim() : `${order.guestName || 'Convidado'} (sem conta)`}</p>
 										</div>
 									</div>
 									<div className="text-right shrink-0 flex items-center gap-3">

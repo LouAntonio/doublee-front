@@ -4,8 +4,7 @@ import { IoCheckmarkCircle, IoLocationOutline, IoReceiptOutline } from 'react-ic
 const CheckoutSteps = ({ currentStep, onStepClick }) => {
 	const steps = [
 		{ id: 1, name: 'Envio', icon: IoLocationOutline },
-		{ id: 2, name: 'Pagamento', icon: IoReceiptOutline },
-		{ id: 3, name: 'Revisão', icon: IoReceiptOutline },
+		{ id: 2, name: 'Revisão', icon: IoReceiptOutline },
 	];
 
 	return (
